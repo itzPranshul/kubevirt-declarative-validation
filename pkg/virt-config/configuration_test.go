@@ -1009,4 +1009,22 @@ var _ = Describe("test configuration", func() {
 			Entry("should return hyperv-direct when feature gate is enabled with hyperv config", true, &HyperVDirectHypervisorConfig, v1.HyperVDirectHypervisorName),
 		)
 	})
+
+	DescribeTable("should verify declarative validation feature gates", func(featureGate string, enabled bool, check func(*virtconfig.ClusterConfig) bool) {
+		var featureGates []string
+		if enabled {
+			featureGates = []string{featureGate}
+		}
+		clusterConfig, _, _ := testutils.NewFakeClusterConfigUsingKVConfig(&v1.KubeVirtConfiguration{
+			DeveloperConfiguration: &v1.DeveloperConfiguration{
+				FeatureGates: featureGates,
+			},
+		})
+		Expect(check(clusterConfig)).To(Equal(enabled))
+	},
+		Entry("DeclarativeValidation enabled", featuregate.DeclarativeValidation, true, func(c *virtconfig.ClusterConfig) bool { return c.DeclarativeValidationEnabled() }),
+		Entry("DeclarativeValidation disabled", featuregate.DeclarativeValidation, false, func(c *virtconfig.ClusterConfig) bool { return c.DeclarativeValidationEnabled() }),
+		Entry("DeclarativeValidationShadow enabled", featuregate.DeclarativeValidationShadow, true, func(c *virtconfig.ClusterConfig) bool { return c.DeclarativeValidationShadowEnabled() }),
+		Entry("DeclarativeValidationShadow disabled", featuregate.DeclarativeValidationShadow, false, func(c *virtconfig.ClusterConfig) bool { return c.DeclarativeValidationShadowEnabled() }),
+	)
 })
