@@ -248,3 +248,11 @@ func (config *ClusterConfig) LiveUpdateNADRefEnabled() bool {
 func (config *ClusterConfig) VGPULiveMigrationEnabled() bool {
 	return config.isFeatureGateEnabled(featuregate.VGPULiveMigration)
 }
+
+func (config *ClusterConfig) DeclarativeValidationEnabled() bool {
+	return config.isFeatureGateEnabled(featuregate.DeclarativeValidation)
+}
+
+func (config *ClusterConfig) DeclarativeValidationShadowEnabled() bool {
+	return config.isFeatureGateEnabled(featuregate.DeclarativeValidationShadow)
+}

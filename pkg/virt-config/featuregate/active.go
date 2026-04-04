@@ -236,6 +236,19 @@ const (
 	// The VGPULiveMigration fg enables the vGPU hook to run for vGPU live migrations, allowing the
 	// target XML's mdev UUID to be mutated.
 	VGPULiveMigration = "VGPULiveMigration"
+
+	// Owner: @itzPranshul
+	// Alpha: v1.9.0
+	//
+	// DeclarativeValidation enables the migration of imperative webhooks to declarative validation.
+	DeclarativeValidation = "DeclarativeValidation"
+
+	// Owner: @itzPranshul
+	// Alpha: v1.9.0
+	//
+	// DeclarativeValidationShadow enables the shadow mode for declarative validation, where CEL rules
+	// are evaluated alongside Go-based validation for parity checking.
+	DeclarativeValidationShadow = "DeclarativeValidationShadow"
 )
 
 func init() {
@@ -283,4 +296,6 @@ func init() {
 	RegisterFeatureGate(FeatureGate{Name: OptOutRoleAggregation, State: Alpha})
 	RegisterFeatureGate(FeatureGate{Name: LiveUpdateNADRef, State: Beta})
 	RegisterFeatureGate(FeatureGate{Name: VGPULiveMigration, State: Alpha})
+	RegisterFeatureGate(FeatureGate{Name: DeclarativeValidation, State: Alpha})
+	RegisterFeatureGate(FeatureGate{Name: DeclarativeValidationShadow, State: Alpha})
 }
